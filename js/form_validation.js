@@ -93,38 +93,53 @@ tel.addEventListener('input', function() {
   updateFormStatus();
 });
 
-// Password Validation logic (UC-4)
+// Password Validation logic (UC-5)
 const pwd = document.querySelector('#pwd');
 const pwdError = document.querySelector('.pwd-error');
 const pwdRuleItem = document.querySelector('#rule-password');
 const ruleMin8 = document.querySelector('#pwd-min8');
+const ruleUpper = document.querySelector('#pwd-upper');
+const ruleDigit = document.querySelector('#pwd-digit');
+const ruleSpecial = document.querySelector('#pwd-special');
 
 pwd.addEventListener('input', function() {
   const wrapper = pwd.parentElement;
   const val = pwd.value;
   
-  // Rule 1 check: min 8 characters
+  // Rule checks
   const isMin8 = val.length >= 8;
+  const hasUpper = /[A-Z]/.test(val);
+  const hasDigit = /[0-9]/.test(val);
+  const specialMatches = val.match(/[^a-zA-Z0-9]/g);
+  const hasExactlyOneSpecial = specialMatches !== null && specialMatches.length === 1;
   
   // Update UI checklist
-  if (isMin8) {
-    ruleMin8.classList.add('pwd-rule-passed');
-  } else {
-    ruleMin8.classList.remove('pwd-rule-passed');
-  }
+  if (isMin8) ruleMin8.classList.add('pwd-rule-passed');
+  else ruleMin8.classList.remove('pwd-rule-passed');
   
+  if (hasUpper) ruleUpper.classList.add('pwd-rule-passed');
+  else ruleUpper.classList.remove('pwd-rule-passed');
+  
+  if (hasDigit) ruleDigit.classList.add('pwd-rule-passed');
+  else ruleDigit.classList.remove('pwd-rule-passed');
+  
+  if (hasExactlyOneSpecial) ruleSpecial.classList.add('pwd-rule-passed');
+  else ruleSpecial.classList.remove('pwd-rule-passed');
+  
+  const isPwdValid = isMin8 && hasUpper && hasDigit && hasExactlyOneSpecial;
+
   if (val === "") {
     pwdError.textContent = "";
     wrapper.classList.remove('valid', 'invalid');
     pwdRuleItem.classList.remove('rule-valid', 'rule-invalid');
-  } else if (isMin8) {
+  } else if (isPwdValid) {
     pwdError.textContent = "";
     wrapper.classList.remove('invalid');
     wrapper.classList.add('valid');
     pwdRuleItem.classList.remove('rule-invalid');
     pwdRuleItem.classList.add('rule-valid');
   } else {
-    pwdError.textContent = "Password must be at least 8 characters";
+    pwdError.textContent = "Password requirements not met";
     wrapper.classList.remove('valid');
     wrapper.classList.add('invalid');
     pwdRuleItem.classList.remove('rule-valid');
@@ -138,7 +153,15 @@ function updateFormStatus() {
   const isNameValid = /^[A-Z]{1}[a-zA-Z]{2,}$/.test(text.value);
   const isEmailValid = /^[a-zA-Z0-9]+([.+_-][a-zA-Z0-9]+)?@[a-zA-Z0-9]+\.[a-zA-Z]{2,3}(\.[a-zA-Z]{2,3})?$/.test(email.value);
   const isTelValid = /^[0-9]{2} [0-9]{10}$/.test(tel.value);
-  const isPwdValid = pwd.value.length >= 8;
+  
+  const val = pwd.value;
+  const isMin8 = val.length >= 8;
+  const hasUpper = /[A-Z]/.test(val);
+  const hasDigit = /[0-9]/.test(val);
+  const specialMatches = val.match(/[^a-zA-Z0-9]/g);
+  const hasExactlyOneSpecial = specialMatches !== null && specialMatches.length === 1;
+  const isPwdValid = isMin8 && hasUpper && hasDigit && hasExactlyOneSpecial;
+
   const statusBadge = document.querySelector('.summary-badge');
   
   if (isNameValid && isEmailValid && isTelValid && isPwdValid) {
@@ -152,6 +175,7 @@ function updateFormStatus() {
   }
 }
 updateFormStatus();
+
 
 
 
