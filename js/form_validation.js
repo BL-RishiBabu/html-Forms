@@ -64,13 +64,43 @@ email.addEventListener('input', function() {
   updateFormStatus();
 });
 
+// Tel/Mobile Validation logic (UC-3)
+const tel = document.querySelector('#tel');
+const telError = document.querySelector('.tel-error');
+const telRuleItem = document.querySelector('#rule-mobile');
+
+tel.addEventListener('input', function() {
+  const telRegex = /^[0-9]{2} [0-9]{10}$/;
+  const wrapper = tel.parentElement;
+
+  if (tel.value === "") {
+    telError.textContent = "";
+    wrapper.classList.remove('valid', 'invalid');
+    telRuleItem.classList.remove('rule-valid', 'rule-invalid');
+  } else if (telRegex.test(tel.value)) {
+    telError.textContent = "";
+    wrapper.classList.remove('invalid');
+    wrapper.classList.add('valid');
+    telRuleItem.classList.remove('rule-invalid');
+    telRuleItem.classList.add('rule-valid');
+  } else {
+    telError.textContent = "Mobile format is invalid (e.g., 91 9919819801)";
+    wrapper.classList.remove('valid');
+    wrapper.classList.add('invalid');
+    telRuleItem.classList.remove('rule-valid');
+    telRuleItem.classList.add('rule-invalid');
+  }
+  updateFormStatus();
+});
+
 // Initial validation checker placeholder for remaining UCs
 function updateFormStatus() {
   const isNameValid = /^[A-Z]{1}[a-zA-Z]{2,}$/.test(text.value);
   const isEmailValid = /^[a-zA-Z0-9]+([.+_-][a-zA-Z0-9]+)?@[a-zA-Z0-9]+\.[a-zA-Z]{2,3}(\.[a-zA-Z]{2,3})?$/.test(email.value);
+  const isTelValid = /^[0-9]{2} [0-9]{10}$/.test(tel.value);
   const statusBadge = document.querySelector('.summary-badge');
   
-  if (isNameValid && isEmailValid) {
+  if (isNameValid && isEmailValid && isTelValid) {
     statusBadge.textContent = "Form Status: Valid";
     statusBadge.classList.remove('status-invalid');
     statusBadge.classList.add('status-valid');
@@ -81,4 +111,5 @@ function updateFormStatus() {
   }
 }
 updateFormStatus();
+
 
