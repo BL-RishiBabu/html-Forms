@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML5 Form Input Fields & Validation</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/simple_form.css">
+</head>
+<body>
+  <div class="app-container">
+    <main class="form-card">
+      <header class="headerContainer">
+        <h1>HTML 5 Form Input Fields</h1>
+        <p class="subtitle">Experience interactive validation with modern CSS & JS</p>
+      </header>
+
+      <form id="registrationForm" onsubmit="return false;">
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="text">Text input type for Name:</label>
+          <div class="input-wrapper">
+            <input type="text" id="text" name="text" placeholder="Enter first name (e.g., Rishi)" autocomplete="off">
+            <span class="status-indicator"></span>
+          </div>
+          <error-output class="text-error" for="text"></error-output>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="pwd">Password input type:</label>
+          <div class="input-wrapper">
+            <input type="password" id="pwd" name="pwd" placeholder="Enter password">
+            <span class="status-indicator"></span>
+          </div>
+          <error-output class="pwd-error" for="pwd"></error-output>
+        </div>
+
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="email">Email input type:</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" name="email" placeholder="hello@bridgelabz.com" autocomplete="off">
+            <span class="status-indicator"></span>
+          </div>
+          <error-output class="email-error" for="email"></error-output>
+        </div>
+
+        <!-- URL Input -->
+        <div class="form-group">
+          <label for="url">URL input type:</label>
+          <div class="input-wrapper">
+            <input type="url" id="url" name="url" placeholder="https://www.bridgelabz.com/" autocomplete="off">
+            <span class="status-indicator"></span>
+          </div>
+          <error-output class="url-error" for="url"></error-output>
+        </div>
+
+        <!-- Number Input -->
+        <div class="form-group">
+          <label for="number">Number input type:</label>
+          <div class="input-wrapper">
+            <input type="number" id="number" name="number" placeholder="325235325" autocomplete="off">
+            <span class="status-indicator"></span>
+          </div>
+          <error-output class="number-error" for="number"></error-output>
+        </div>
+
+        <!-- Tel Input -->
+        <div class="form-group">
+          <label for="tel">Tel input type:</label>
+          <div class="input-wrapper">
+            <input type="tel" id="tel" name="tel" placeholder="91 9919819801" autocomplete="off">
+            <span class="status-indicator"></span>
+          </div>
+          <error-output class="tel-error" for="tel"></error-output>
+        </div>
+
+        <!-- Search Input -->
+        <div class="form-group">
+          <label for="search">Search input type:</label>
+          <div class="input-wrapper">
+            <input type="search" id="search" name="search" placeholder="Search..." autocomplete="off">
+            <span class="status-indicator"></span>
+          </div>
+          <error-output class="search-error" for="search"></error-output>
+        </div>
+
+        <!-- Date & Time Input -->
+        <div class="form-group nativeDatetimePicker">
+          <label for="party">Choose a date and time:</label>
+          <div class="input-wrapper">
+            <input type="datetime-local" id="party" name="bday">
+            <span class="status-indicator"></span>
+          </div>
+          <span class="validity"></span>
+        </div>
+
+        <!-- Salary Range Input -->
+        <div class="form-group salary-container">
+          <label for="salary">Choose your salary:</label>
+          <div class="range-wrapper">
+            <input type="range" name="salary" id="salary" min="300000" max="500000" step="100" value="400000">
+            <output class="salary-output" for="salary">400000</output>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="button-group">
+          <button type="submit" id="submitBtn">Submit Form</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Interactive Live validation sidebar -->
+    <aside class="validation-sidebar">
+      <div class="sidebar-card">
+        <h2>Live Verification Dashboard</h2>
+        <p class="sidebar-desc">Real-time status of form requirements</p>
+        
+        <div class="rules-list">
+          <div class="rule-item" id="rule-name">
+            <div class="rule-icon"></div>
+            <div class="rule-content">
+              <h3>First Name Validation</h3>
+              <p>Starts with Cap, min 3 characters</p>
+            </div>
+          </div>
+          <div class="rule-item" id="rule-email">
+            <div class="rule-icon"></div>
+            <div class="rule-content">
+              <h3>Email Validation</h3>
+              <p>abc.xyz@bl.co.in format (xyz & in optional)</p>
+            </div>
+          </div>
+          <div class="rule-item" id="rule-mobile">
+            <div class="rule-icon"></div>
+            <div class="rule-content">
+              <h3>Mobile Format</h3>
+              <p>Country code, space, and 10-digit number</p>
+            </div>
+          </div>
+          <div class="rule-item" id="rule-password">
+            <div class="rule-icon"></div>
+            <div class="rule-content">
+              <h3>Password Requirements</h3>
+              <ul class="password-checks">
+                <li id="pwd-min8">Min 8 characters</li>
+                <li id="pwd-upper">At least 1 uppercase</li>
+                <li id="pwd-digit">At least 1 numeric digit</li>
+                <li id="pwd-special">Exactly 1 special character</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-summary">
+          <span class="summary-badge status-invalid">Form Status: Invalid</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/form_validation.js"></script>
+</body>
+</html>
