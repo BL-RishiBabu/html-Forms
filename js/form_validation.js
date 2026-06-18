@@ -93,14 +93,55 @@ tel.addEventListener('input', function() {
   updateFormStatus();
 });
 
+// Password Validation logic (UC-4)
+const pwd = document.querySelector('#pwd');
+const pwdError = document.querySelector('.pwd-error');
+const pwdRuleItem = document.querySelector('#rule-password');
+const ruleMin8 = document.querySelector('#pwd-min8');
+
+pwd.addEventListener('input', function() {
+  const wrapper = pwd.parentElement;
+  const val = pwd.value;
+  
+  // Rule 1 check: min 8 characters
+  const isMin8 = val.length >= 8;
+  
+  // Update UI checklist
+  if (isMin8) {
+    ruleMin8.classList.add('pwd-rule-passed');
+  } else {
+    ruleMin8.classList.remove('pwd-rule-passed');
+  }
+  
+  if (val === "") {
+    pwdError.textContent = "";
+    wrapper.classList.remove('valid', 'invalid');
+    pwdRuleItem.classList.remove('rule-valid', 'rule-invalid');
+  } else if (isMin8) {
+    pwdError.textContent = "";
+    wrapper.classList.remove('invalid');
+    wrapper.classList.add('valid');
+    pwdRuleItem.classList.remove('rule-invalid');
+    pwdRuleItem.classList.add('rule-valid');
+  } else {
+    pwdError.textContent = "Password must be at least 8 characters";
+    wrapper.classList.remove('valid');
+    wrapper.classList.add('invalid');
+    pwdRuleItem.classList.remove('rule-valid');
+    pwdRuleItem.classList.add('rule-invalid');
+  }
+  updateFormStatus();
+});
+
 // Initial validation checker placeholder for remaining UCs
 function updateFormStatus() {
   const isNameValid = /^[A-Z]{1}[a-zA-Z]{2,}$/.test(text.value);
   const isEmailValid = /^[a-zA-Z0-9]+([.+_-][a-zA-Z0-9]+)?@[a-zA-Z0-9]+\.[a-zA-Z]{2,3}(\.[a-zA-Z]{2,3})?$/.test(email.value);
   const isTelValid = /^[0-9]{2} [0-9]{10}$/.test(tel.value);
+  const isPwdValid = pwd.value.length >= 8;
   const statusBadge = document.querySelector('.summary-badge');
   
-  if (isNameValid && isEmailValid && isTelValid) {
+  if (isNameValid && isEmailValid && isTelValid && isPwdValid) {
     statusBadge.textContent = "Form Status: Valid";
     statusBadge.classList.remove('status-invalid');
     statusBadge.classList.add('status-valid');
@@ -111,5 +152,6 @@ function updateFormStatus() {
   }
 }
 updateFormStatus();
+
 
 
