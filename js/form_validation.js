@@ -35,12 +35,42 @@ text.addEventListener('input', function() {
   updateFormStatus();
 });
 
+// Email Validation logic (UC-2)
+const email = document.querySelector('#email');
+const emailError = document.querySelector('.email-error');
+const emailRuleItem = document.querySelector('#rule-email');
+
+email.addEventListener('input', function() {
+  const emailRegex = /^[a-zA-Z0-9]+([.+_-][a-zA-Z0-9]+)?@[a-zA-Z0-9]+\.[a-zA-Z]{2,3}(\.[a-zA-Z]{2,3})?$/;
+  const wrapper = email.parentElement;
+
+  if (email.value === "") {
+    emailError.textContent = "";
+    wrapper.classList.remove('valid', 'invalid');
+    emailRuleItem.classList.remove('rule-valid', 'rule-invalid');
+  } else if (emailRegex.test(email.value)) {
+    emailError.textContent = "";
+    wrapper.classList.remove('invalid');
+    wrapper.classList.add('valid');
+    emailRuleItem.classList.remove('rule-invalid');
+    emailRuleItem.classList.add('rule-valid');
+  } else {
+    emailError.textContent = "Email is Invalid";
+    wrapper.classList.remove('valid');
+    wrapper.classList.add('invalid');
+    emailRuleItem.classList.remove('rule-valid');
+    emailRuleItem.classList.add('rule-invalid');
+  }
+  updateFormStatus();
+});
+
 // Initial validation checker placeholder for remaining UCs
 function updateFormStatus() {
-  const isNameValid = RegExp('^[A-Z]{1}[a-zA-Z]{2,}$').test(text.value);
+  const isNameValid = /^[A-Z]{1}[a-zA-Z]{2,}$/.test(text.value);
+  const isEmailValid = /^[a-zA-Z0-9]+([.+_-][a-zA-Z0-9]+)?@[a-zA-Z0-9]+\.[a-zA-Z]{2,3}(\.[a-zA-Z]{2,3})?$/.test(email.value);
   const statusBadge = document.querySelector('.summary-badge');
   
-  if (isNameValid) {
+  if (isNameValid && isEmailValid) {
     statusBadge.textContent = "Form Status: Valid";
     statusBadge.classList.remove('status-invalid');
     statusBadge.classList.add('status-valid');
@@ -51,3 +81,4 @@ function updateFormStatus() {
   }
 }
 updateFormStatus();
+
